@@ -1,0 +1,54 @@
+Kadane's Algorithm:- The idea of Kadane’s algorithm is to traverse over the array from left to right
+and for each element, find the maximum sum among all subarrays ending at that element. The result will
+be the maximum of all these values.
+
+
+Brute Force Approach:-
+Find maximum subarrays sum in an Array?
+Input: 							Output:
+arr = [-2,1,-3,4,-1,2,1,-5,4]   6
+
+	public static int btuteForce(int[] nums){
+        int max = Integer.MIN_VALUE;
+        for (int i=0;i<nums.length;i++){
+            for (int j = i+1; j < nums.length; j++) {
+                int sum = 0;
+                for (int k = i; k<=j;k++){
+                    sum+=nums[k];
+                }
+                max = Math.max(sum,max);
+            }
+        }
+        return max;
+    }
+    public static int betterApproach(int[] nums){
+        int max = Integer.MIN_VALUE;
+        for (int i=0;i<nums.length;i++){
+                int sum = 0;
+            for (int j = i+1; j < nums.length; j++) {
+                    sum+=nums[j];
+                max = Math.max(sum,max);
+            }
+        }
+        return max;
+    }
+	public static int optimalAppoach(int[] nums){
+        int maxi = Integer.MIN_VALUE, n=nums.length; // maximum sum
+        int sum = 0;
+
+        for (int i = 0; i < n; i++) {
+
+            sum += nums[i];
+
+            if (sum > maxi) {
+                maxi = sum;
+            }
+
+            // If sum < 0: discard the sum calculated
+            if (sum < 0) {
+                sum = 0;
+            }
+        }
+
+        return maxi;
+    }
