@@ -29,4 +29,5 @@ public interface LCS_Problems {
 
     // Print Shortest Common SuperSequence
     String shortestCommonSuperSeqPrint(String s, String y, int m, int n);
+    public int LongestRepeatingSubsequence(String s) ;
 }

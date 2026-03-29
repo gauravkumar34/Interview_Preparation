@@ -1,5 +1,5 @@
 package HashMap;
 
-public class HashMapTutorial {
+public class  HashMapTutorial {
 
 }

@@ -28,7 +28,7 @@ public class DetectCycle {
             } else if(path[it] == 1)
                     return true;
         }
-                path[node] = 0;
+        path[node] = 0;
 //        System.out.println(Arrays.toString(path));
         return false;
     }

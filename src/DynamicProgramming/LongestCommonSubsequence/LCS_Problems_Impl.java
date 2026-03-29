@@ -174,6 +174,11 @@ public class LCS_Problems_Impl implements LCS_Problems{
         return result.reverse().toString();
     }
 
+    @Override
+    public int LongestRepeatingSubsequence(String s) {
+        return 0;
+    }
+
 
     public static void main(String[] args){
         String x = "bbbaaaba";
