@@ -10,4 +10,5 @@ public interface Questions {
     public List<List<Integer>> subsets(int[] nums);
     // combination sum
     public List<List<Integer>> combinationSum(int[] candidates, int target);
+    public void printSubsetOfString(String str);
 }

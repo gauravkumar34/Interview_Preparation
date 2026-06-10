@@ -434,8 +434,8 @@ public class LinkedListImpl implements LinkedListIn {
         while (count > 0) {
             ListNode last = prev;
             ListNode newEnd = current;
-
             ListNode next = current.next;
+
             for (int i = 0; current != null && i < k; i++) {
                 current.next = prev;
                 prev = current;

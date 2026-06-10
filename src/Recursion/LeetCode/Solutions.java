@@ -44,6 +44,7 @@ public class Solutions implements Questions{
         System.out.println(result);
         return result;
     }
+
     private void helperCombinationSum(int[] candidates, int target, int startIndex, List<Integer> curr, List<List<Integer>> result){
         if(target == 0){
             result.add(new ArrayList<>(curr));
@@ -59,8 +60,27 @@ public class Solutions implements Questions{
         helperCombinationSum(candidates, target,startIndex+1,curr,result);
     }
 
+    @Override
+    public void printSubsetOfString(String str) {
+        printSubset(str,"");
+    }
+    void printSubset(String str, String ans){
+        if(str.length() == 0){
+            System.out.println(ans);
+            return;
+        }
+
+        for (int i=0;i<str.length();i++){
+            char ch = str.charAt(i);
+            String ros = str.substring(0,i) + str.substring(i+1);
+            printSubset(ros,ans+ch);
+        }
+    }
+
     public static void main(String[] args) {
         Questions questions = new Solutions();
-        questions.combinationSum(new int[]{2,3,6,7},7);
+
+        //questions.combinationSum(new int[]{2,3,6,7},7);
+        questions.printSubsetOfString("abc");
     }
 }
